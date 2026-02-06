@@ -119,38 +119,52 @@
 </head>
 <body class="antialiased">
 
-    <!-- Header -->
-    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-40">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3 group cursor-pointer" id="sidebar-open-btn" title="Your portal to spiritual journeys. Take a virtual tour through tranquil monasteries in Sikkim and discover their sacred history and stunning architecture without leaving your home.">
-                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-800 group-hover:text-teal-600 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path><path d="M12 4c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zM12 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"></path></svg>
-                <h1 class="text-2xl font-bold text-teal-800 group-hover:text-teal-600 transition">Monastery360</h1>
+    <!-- header -->
+     <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-40">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3 group cursor-pointer" id="sidebar-open-btn" title="Your portal to spiritual journeys. Take a virtual tour through tranquil monasteries in Sikkim and discover their sacred history and stunning architecture without leaving your home.">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-800 group-hover:text-teal-600 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path><path d="M12 4c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zM12 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"></path></svg>
+            <h1 class="text-2xl font-bold text-teal-800 group-hover:text-teal-600 transition">Monastery360</h1>
+        </div>
+        <div class="hidden md:flex items-center space-x-6" id="desktop-menu"></div>
+        <div class="flex items-center space-x-4">
+            
+            <div id="user-actions">
+                <button id="login-btn" class="text-teal-800 hover:text-teal-600 font-semibold transition">Log In</button>
+                <button id="signup-btn" class="ml-4 bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg transition">Sign Up</button>
             </div>
-            <div class="hidden md:flex items-center space-x-6" id="desktop-menu"></div>
-            <div class="flex items-center space-x-4">
-                <div id="user-actions">
-                    <button id="login-btn" class="text-teal-800 hover:text-teal-600 font-semibold transition">Log In</button>
-                    <button id="signup-btn" class="bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg transition">Sign Up</button>
-                </div>
-                <div id="user-greeting" class="hidden">
-                    <span id="greeting-text" class="font-semibold text-teal-800"></span>
-                    <button id="logout-btn" class="ml-4 text-sm text-red-600 hover:text-red-800 font-semibold transition">Logout</button>
-                </div>
-                <div class="hidden md:flex items-center">
-                    <select id="language-select" class="border border-gray-300 rounded-lg px-2 py-1 text-sm text-gray-700">
-                        <option value="en">English</option>
-                        <option value="hi">हिन्दी</option>
-                        <option value="ne">नेपाली</option>
-                    </select>
-                </div>
-                <button id="mobile-menu-btn" class="md:hidden text-teal-800">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4"></path></svg>
-                </button>
-            </div>
-        </nav>
-    </header>
 
-    <!-- Sidebar -->
+            <div id="user-profile-area" class="hidden relative">
+                <button id="profile-menu-btn" class="w-10 h-10 rounded-full bg-teal-800 flex items-center justify-center text-white font-bold text-lg ring-2 ring-white/50 focus:outline-none focus:ring-2 focus:ring-teal-500 hover:bg-teal-700 transition-colors">
+                    <span id="profile-initials" class="select-none"></span>
+                </button>
+                <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg py-1 z-50 origin-top-right transition duration-150 ease-out" style="transform: scale(0.95); opacity: 0;">
+                    <div class="px-4 py-3">
+                        <p class="text-sm text-gray-800">Signed in as</p>
+                        <p id="profile-email" class="text-sm font-medium text-gray-900 truncate"></p>
+                    </div>
+                    <div class="border-t border-gray-200"></div>
+                    <a href="#" id="profile-info-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Information</a>
+                    <a href="#" id="booking-history-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Booking History</a>
+                    <div class="border-t border-gray-200"></div>
+                    <button id="logout-btn" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold transition-colors">Logout</button>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center">
+                <select id="language-select" class="border border-gray-300 rounded-lg px-2 py-1 text-sm text-gray-700">
+                    <option value="en">English</option>
+                    <option value="hi">??????</option>
+                    <option value="ne">??????</option>
+                </select>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-teal-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4"></path></svg>
+            </button>
+        </div>
+    </nav>
+</header>
+
+  <!-- Sidebar -->
     <div id="sidebar-container" class="fixed inset-0 z-50 hidden">
         <div id="sidebar-overlay" class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300"></div>
         <div id="sidebar" class="absolute top-0 left-0 h-full w-72 bg-white shadow-xl p-6 transform -translate-x-full transition-transform duration-300 ease-in-out">
@@ -161,13 +175,11 @@
                 </button>
             </div>
             <nav class="flex flex-col space-y-4">
-                <a href="#" id="home-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">Home</a>
-                <a href="#" id="discover-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">Discover</a>
-                <a href="#" id="calendar-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">Cultural Calendar</a>
-                <a href="#" id="map-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">Map View</a>
-            <a href="#" id="archives-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">Digital Archives</a>
-                <a href="#" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">Articles</a>
-                <a href="#" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors">About Us</a>
+                <a href="#" id="home-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors" data-i18n="nav.home">Home</a>
+                <a href="#" id="discover-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors" data-i18n="nav.discover">Discover</a>
+                <a href="#" id="calendar-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors" data-i18n="nav.calendar">Cultural Calendar</a>
+                <a href="#" id="map-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors" data-i18n="nav.map">Map View</a>
+            <a href="#" id="archives-link-sidebar" class="text-lg text-gray-700 hover:text-teal-600 font-semibold transition-colors" data-i18n="nav.archives">Digital Archives</a>
             </nav>
         </div>
     </div>
@@ -202,7 +214,7 @@
             <button id="map-hero-btn" class="bg-white/20 backdrop-blur-sm text-white font-semibold py-2 px-4 rounded-lg border border-white/30 hover:bg-white/30 transition-all duration-300" data-i18n="nav.map">Map View</button>
             <button id="virtual-tour-btn" class="bg-white/20 backdrop-blur-sm text-white font-bold py-2 px-4 rounded-lg border border-white/30 group hover:bg-white/30 transition-all duration-300">
                 <span class="group-hover:hidden" data-i18n="nav.virtualTours">Virtual Tours</span>
-                <span class="hidden group-hover:inline" data-i18n="nav.enterVirtual">Enter 360° Virtual Tour!</span>
+                <span class="hidden group-hover:inline" data-i18n="nav.enterVirtual">Enter 360� Virtual Tour!</span>
             </button>
             <button id="calendar-hero-btn" class="bg-white/20 backdrop-blur-sm text-white font-semibold py-2 px-4 rounded-lg border border-white/30 hover:bg-white/30 transition-all duration-300" data-i18n="nav.calendar">Cultural Calendar</button>
             </div>
@@ -212,8 +224,8 @@
         <section class="history-bg text-white relative py-20">
             <div class="absolute inset-0 bg-teal-900/80"></div>
             <div class="container mx-auto px-6 relative z-10">
-                <h2 class="text-4xl font-bold text-center mb-4">Living Treasures of the Himalayas</h2>
-                <p class="text-center text-lg text-gray-200 mb-12 max-w-3xl mx-auto">Sikkim, often called the “Land of Monasteries,” is home to over 200 living museums of art, history, and tradition that have shaped its identity for centuries.</p>
+                <h2 class="text-4xl font-bold text-center mb-4" data-i18n="history.title">Living Treasures of the Himalayas</h2>
+                <p class="text-center text-lg text-gray-200 mb-12 max-w-3xl mx-auto">Sikkim, often called the �Land of Monasteries,� is home to over 200 living museums of art, history, and tradition that have shaped its identity for centuries.</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                     <div class="bg-black/20 p-6 rounded-lg">
                         <h3 class="text-2xl font-semibold mb-4 border-b-2 border-teal-400 pb-2">History & Origins</h3>
@@ -247,7 +259,7 @@
     <!-- Discover Page (Initially Hidden) -->
     <section id="discover-page" class="hidden py-16">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12 theme-teal-text">Discover the Monasteries of Sikkim</h2>
+            <h2 class="text-4xl font-bold text-center mb-12 theme-teal-text" data-i18n="discover.title">Discover the Monasteries of Sikkim</h2>
             <div id="monastery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
         </div>
     </section>
@@ -255,8 +267,8 @@
     <!-- Cultural Calendar Page (Initially Hidden) -->
     <section id="calendar-page" class="hidden py-10">
         <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-6 theme-teal-text">Sikkim Cultural Calendar</h2>
-            <p class="text-center text-gray-600 mb-8">Explore important festivals and events across the year.</p>
+            <h2 class="text-4xl font-bold text-center mb-6 theme-teal-text" data-i18n="calendar.title">Sikkim Cultural Calendar</h2>
+            <p class="text-center text-gray-600 mb-8" data-i18n="calendar.subtitle">Explore important festivals and events across the year.</p>
             <div class="calendar-embed">
                 <style>
                     @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
@@ -311,7 +323,7 @@
                 </div>
                 <div id='festival-modal' class='modal-overlay'>
                     <div class='modal-content'>
-                        <span id='modal-close-btn' class='modal-close'>&times;</span>
+                        <span id='festival-modal-close-btn' class='modal-close'>&times;</span>
                         <h2 id='modal-title'></h2>
                         <div class='modal-body' id='modal-body'>
                             <h4>History & Belief</h4><p id='modal-history'></p>
@@ -322,18 +334,18 @@
                 <script>
                     (function(){
                         const festivals = [
-                            { name: 'Maghe Sankranti', date: '2025-01-14', history: 'Rooted in ancient Hindu traditions, it marks the sun’s transition into Capricorn. It signifies the end of winter solstice and the start of longer days.', celebration: 'Families take ritual dips in rivers, eat traditional foods like til (sesame) and gur (jaggery), and hold community fairs.' },
+                            { name: 'Maghe Sankranti', date: '2025-01-14', history: 'Rooted in ancient Hindu traditions, it marks the sun�s transition into Capricorn. It signifies the end of winter solstice and the start of longer days.', celebration: 'Families take ritual dips in rivers, eat traditional foods like til (sesame) and gur (jaggery), and hold community fairs.' },
                             { name: 'Namsoong Festival', date: '2025-01-10', history: 'Lepcha New Year, dating back centuries, celebrated to welcome a new harvest cycle and seek blessings from ancestors.', celebration: 'Traditional dances, archery competitions, and community feasts are held.' },
                             { name: 'Losar (Tibetan New Year)', date: '2025-02-28', history: 'Introduced by Tibetan Buddhists in the 7th century, Losar is the most important Tibetan festival. It marks the start of a new lunar year.', celebration: 'Monasteries perform Cham dances, families clean and decorate homes, exchange gifts, and prepare traditional drinks (changkol).' },
-                            { name: 'Saga Dawa (Buddha Purnima)', date: '2025-06-12', history: 'Commemorates the three key events of Lord Buddha’s life — birth, enlightenment, and parinirvana (death).', celebration: 'Monks carry holy scriptures in processions, people light butter lamps, donate to the needy, and abstain from meat.' },
+                            { name: 'Saga Dawa (Buddha Purnima)', date: '2025-06-12', history: 'Commemorates the three key events of Lord Buddha�s life � birth, enlightenment, and parinirvana (death).', celebration: 'Monks carry holy scriptures in processions, people light butter lamps, donate to the needy, and abstain from meat.' },
                             { name: 'Nepali New Year', date: '2025-04-14', history: 'Marking the new year in the Nepali lunar calendar, it is also a harvest festival.', celebration: 'Fairs are organized with folk music and dances like Maruni. People wear new clothes and exchange greetings.' },
-                            { name: 'Drukpa Tshechi', date: '2025-07-21', history: 'Celebrates Lord Buddha’s first sermon at Sarnath where he taught the “Four Noble Truths.”', celebration: 'Monks perform sacred Cham dances in monasteries, and devotees offer prayers and butter lamps.' },
-                            { name: 'Tendong Lho Rum Faat', date: '2025-08-08', history: 'Ancient Lepcha festival, believed to recall how Tendong Hill saved the Lepcha people from a great flood by rising above the waters.', celebration: 'Offerings are made to Mount Tendong, Lepcha dances are performed, and prayers are held for nature’s protection.' },
+                            { name: 'Drukpa Tshechi', date: '2025-07-21', history: 'Celebrates Lord Buddha�s first sermon at Sarnath where he taught the �Four Noble Truths.�', celebration: 'Monks perform sacred Cham dances in monasteries, and devotees offer prayers and butter lamps.' },
+                            { name: 'Tendong Lho Rum Faat', date: '2025-08-08', history: 'Ancient Lepcha festival, believed to recall how Tendong Hill saved the Lepcha people from a great flood by rising above the waters.', celebration: 'Offerings are made to Mount Tendong, Lepcha dances are performed, and prayers are held for nature�s protection.' },
                             { name: 'Pang Lhabsol', date: '2025-09-10', history: 'Unique to Sikkim, instituted by the 3rd Chogyal (king) in the 13th century to honor Mount Kanchenjunga as the guardian deity of Sikkim.', celebration: 'The famous Chaam dance is performed with warriors in masks. Monks recite prayers while people join in with traditional feasts.' },
                             { name: 'Indra Jatra', date: '2025-09-17', history: 'A Nepali festival dating back to ancient Kathmandu, honoring Lord Indra, the god of rain and prosperity.', celebration: 'In Sikkim, devotees organize community gatherings, dances, and prayers for good harvests.' },
-                            { name: 'Dasain (Dashain)', date: '2025-10-03', history: 'The largest Nepali Hindu festival, celebrating Goddess Durga’s victory over the demon Mahishasura, symbolizing good over evil.', celebration: 'Elders bless younger family members with tika (red vermillion) and jamara (sacred barley grass). Animal sacrifices, feasts, and fairs are also held.' },
-                            { name: 'Diwali / Tihar', date: '2025-10-22', history: 'In Hindu tradition, it marks the return of Lord Rama to Ayodhya. Among Nepalis, it’s also called Bhailo and Deusi.', celebration: 'Homes are decorated with lamps, prayers are offered to Goddess Laxmi, and groups sing Bhailo/Deusi songs while visiting homes at night.' },
-                            { name: 'Lhabab Düchen', date: '2025-11-13', history: 'Commemorates the event when Lord Buddha descended from heaven after preaching to his mother.', celebration: 'Monks perform rituals, butter lamps are lit in monasteries, and devotees earn merit by engaging in acts of kindness.' },
+                            { name: 'Dasain (Dashain)', date: '2025-10-03', history: 'The largest Nepali Hindu festival, celebrating Goddess Durga�s victory over the demon Mahishasura, symbolizing good over evil.', celebration: 'Elders bless younger family members with tika (red vermillion) and jamara (sacred barley grass). Animal sacrifices, feasts, and fairs are also held.' },
+                            { name: 'Diwali / Tihar', date: '2025-10-22', history: 'In Hindu tradition, it marks the return of Lord Rama to Ayodhya. Among Nepalis, it�s also called Bhailo and Deusi.', celebration: 'Homes are decorated with lamps, prayers are offered to Goddess Laxmi, and groups sing Bhailo/Deusi songs while visiting homes at night.' },
+                            { name: 'Lhabab D�chen', date: '2025-11-13', history: 'Commemorates the event when Lord Buddha descended from heaven after preaching to his mother.', celebration: 'Monks perform rituals, butter lamps are lit in monasteries, and devotees earn merit by engaging in acts of kindness.' },
                             { name: 'Christmas', date: '2025-12-25', history: 'Introduced by missionaries in the colonial period, now widely celebrated in urban Sikkim.', celebration: 'Churches are lit, choirs perform, and festive meals bring communities together.' }
                         ];
                         const calendarBody = document.getElementById('calendar-body');
@@ -363,7 +375,7 @@
                                 if (festival) {
                                     cell.classList.add('festival-day');
                                     cell.dataset.festivalName = festival.name;
-                                    dayContent += `<span class='festival-marker'>🌸</span>`;
+                                    dayContent += `<span class='festival-marker'>??</span>`;
                                 }
                                 const today = new Date();
                                 if (year === today.getFullYear() && month === today.getMonth() && i === today.getDate()) {
@@ -409,7 +421,7 @@
                         document.getElementById('next-month').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); });
                         calendarBody.addEventListener('click', e => { if (e.target.closest('.festival-day')) showModal(e.target.closest('.festival-day').dataset.festivalName); });
                         upcomingEventsList.addEventListener('click', e => { if (e.target.closest('li')) showModal(e.target.closest('li').dataset.festivalName); });
-                        document.getElementById('modal-close-btn').addEventListener('click', () => modal.style.display = 'none');
+                        document.getElementById('festival-modal-close-btn').addEventListener('click', () => modal.style.display = 'none');
                         modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
                         renderCalendar();
                     })();
@@ -421,8 +433,8 @@
     <!-- Map View Page (Initially Hidden) -->
     <section id="map-page" class="hidden py-10">
         <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-6 theme-teal-text">Map of Monasteries & Attractions</h2>
-            <p class="text-center text-gray-600 mb-6">Browse Sikkim’s monasteries and nearby attractions on an interactive map.</p>
+            <h2 class="text-4xl font-bold text-center mb-6 theme-teal-text" data-i18n="map.title">Map of Monasteries & Attractions</h2>
+            <p class="text-center text-gray-600 mb-6">Browse Sikkim�s monasteries and nearby attractions on an interactive map.</p>
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
                 <div class="lg:col-span-1 bg-white rounded-xl shadow p-4 h-[70vh] overflow-y-auto border border-gray-100">
                     <h3 class="text-lg font-semibold theme-teal-text mb-3">Locations</h3>
@@ -431,7 +443,7 @@
                 <div class="lg:col-span-3">
                     <div id="map-container" class="h-[70vh] w-full rounded-xl border border-gray-200 shadow relative overflow-hidden">
                         <div id="map-loading" class="absolute inset-0 flex items-center justify-center bg-gray-900/40 text-white/90 z-10">
-                            <div class="flex items-center gap-3"><svg class="animate-spin h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg> Loading map…</div>
+                            <div class="flex items-center gap-3"><svg class="animate-spin h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg> Loading map�</div>
                         </div>
                         <div id="monasteryMap" class="h-full w-full"></div>
                     </div>
@@ -443,7 +455,7 @@
     <!-- Digital Archives Page (Initially Hidden) -->
     <section id="archives-page" class="hidden py-10">
         <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-6 theme-teal-text">Digital Archives</h2>
+            <h2 class="text-4xl font-bold text-center mb-6 theme-teal-text" data-i18n="archives.title">Digital Archives</h2>
             <p class="text-center text-gray-600 mb-6">Explore manuscripts, murals, photographs, and historic documents.</p>
             <div class="bg-white rounded-xl shadow p-4 mb-6">
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -509,7 +521,7 @@
     <div id="virtual-tours-page" class="fixed inset-0 bg-gray-900/95 z-[60] hidden p-8 text-white transition-opacity duration-300 opacity-0">
         <button id="close-vt-btn" class="absolute top-6 right-8 text-white/70 hover:text-white text-5xl font-light">&times;</button>
         <div class="container mx-auto h-full flex flex-col">
-            <h2 class="text-4xl font-bold text-center mb-2 mt-4">360° Virtual Tours</h2>
+            <h2 class="text-4xl font-bold text-center mb-2 mt-4">360� Virtual Tours</h2>
             <p class="text-center text-gray-400 mb-10">Step inside the monasteries from anywhere in the world.</p>
             <div id="vt-grid-container" class="flex-grow overflow-y-auto">
                 <!-- Content will be injected here -->
@@ -524,7 +536,7 @@
         <div id="pano-loading" class="absolute inset-0 flex items-center justify-center text-white/80 text-lg bg-black/40">
             <div class="flex flex-col items-center">
                 <svg class="animate-spin h-8 w-8 text-white mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-                <span data-i18n="tour.loading">Loading 360° tour…</span>
+                <span data-i18n="tour.loading">Loading 360� tour�</span>
             </div>
         </div>
         <button id="close-pannellum-btn" class="absolute top-4 right-6 text-white/70 hover:text-white text-5xl font-light z-[1002]">&times;</button>
@@ -539,7 +551,6 @@
         </div>
     </div>
 
-
     <!-- Footer -->
     <footer class="bg-gray-800 text-white">
         <div class="container mx-auto px-6 py-10 text-center">
@@ -551,13 +562,72 @@
                 <p>&copy; 2025 Monastery360. All rights reserved.</p>
             </div>
         </div>
+
+        <!-- binay foot changer -->
+          <div id="profile-info-modal" class="modal fixed inset-0 bg-black bg-opacity-60 z-[80] flex items-center justify-center p-4 hidden opacity-0">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-lg transform scale-95">
+            <h2 class="text-2xl font-bold mb-4 text-teal-800">Profile Information</h2>
+            <form id="profile-info-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1" for="profile-display-name">Display Name</label>
+                    <input id="profile-display-name" type="text" placeholder="Enter your name" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1" for="profile-modal-email">Email Address</label>
+                    <input id="profile-modal-email" type="email" class="w-full px-3 py-2 border rounded-lg bg-gray-100 cursor-not-allowed" readonly>
+                </div>
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2 px-4 rounded-lg">Save Changes</button>
+                    <button type="button" class="modal-close-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg">Cancel</button>
+                </div>
+            </form>
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">�</button>
+        </div>
+    </div>
     </footer>
     
     <!-- Modals -->
-    <div id="login-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-[70] flex items-center justify-center p-4 hidden opacity-0"><div class="modal-content bg-white rounded-lg shadow-xl p-8 w-full max-w-md transform scale-95"><h2 class="text-2xl font-bold text-center mb-6" data-i18n="auth.login">Log In</h2><form id="login-form"><div class="mb-4"><label for="login-email" class="block text-gray-700 font-semibold mb-2" data-i18n="auth.email">Email Address</label><input type="email" id="login-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none" required></div><div class="mb-6"><label for="login-password" class="block text-gray-700 font-semibold mb-2" data-i18n="auth.password">Password</label><input type="password" id="login-password" class="w-full px-4 py-2 border rounded-lg focus:outline-none" required></div><button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg transition" data-i18n="auth.login">Log In</button></form><p id="login-error" class="text-red-500 text-center mt-4"></p><button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800">&times;</button></div></div>
-    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-[70] flex items-center justify-center p-4 hidden opacity-0"><div class="modal-content bg-white rounded-lg shadow-xl p-8 w-full max-w-md transform scale-95"><h2 class="text-2xl font-bold text-center mb-6">Create Account</h2><form id="signup-form"><div class="mb-4"><label for="signup-email" class="block text-gray-700 font-semibold mb-2">Email Address</label><input type="email" id="signup-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none" required></div><div class="mb-6"><label for="signup-password" class="block text-gray-700 font-semibold mb-2">Password</label><input type="password" id="signup-password" class="w-full px-4 py-2 border rounded-lg focus:outline-none" required></div><button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg transition">Sign Up</button></form><p id="signup-error" class="text-red-500 text-center mt-4"></p><button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800">&times;</button></div></div>
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-[70] flex items-center justify-center p-4 hidden opacity-0">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 w-full max-w-md transform scale-95">
+            <h2 class="text-2xl font-bold text-center mb-6" data-i18n="auth.login">Log In</h2>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="login-email" class="block text-gray-700 font-semibold mb-2" data-i18n="auth.email">Email Address</label>
+                    <input type="email" id="login-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+                </div>
+                <div class="mb-6">
+                    <label for="login-password" class="block text-gray-700 font-semibold mb-2" data-i18n="auth.password">Password</label>
+                    <input type="password" id="login-password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+                </div>
+                <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg transition" data-i18n="auth.login">Log In</button>
+            </form>
+            <p id="login-error" class="text-red-500 text-center mt-4"></p>
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-[70] flex items-center justify-center p-4 hidden opacity-0">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 w-full max-w-md transform scale-95">
+            <h2 class="text-2xl font-bold text-center mb-6">Create Account</h2>
+            <form id="signup-form">
+                <div class="mb-4">
+                    <label for="signup-email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                    <input type="email" id="signup-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+                </div>
+                <div class="mb-6">
+                    <label for="signup-password" class="block text-gray-700 font-semibold mb-2">Password</label>
+                    <input type="password" id="signup-password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required minlength="6">
+                </div>
+                <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg transition">Sign Up</button>
+            </form>
+            <p id="signup-error" class="text-red-500 text-center mt-4"></p>
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        </div>
+    </div>
     <div id="booking-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-[80] flex items-center justify-center p-4 hidden opacity-0"><div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-lg transform scale-95"><h2 class="text-2xl font-bold mb-4" data-i18n="booking.title">Book Festival</h2><form id="booking-form" class="space-y-3"><input type="hidden" id="booking-festival-name"><div><label class="block text-gray-700 font-semibold mb-1" for="booking-name" data-i18n="booking.name">Full Name</label><input id="booking-name" class="w-full px-3 py-2 border rounded-lg" required></div><div><label class="block text-gray-700 font-semibold mb-1" for="booking-email" data-i18n="booking.email">Email</label><input id="booking-email" type="email" class="w-full px-3 py-2 border rounded-lg" required></div><div><label class="block text-gray-700 font-semibold mb-1" for="booking-participants" data-i18n="booking.participants">Number of Participants</label><input id="booking-participants" type="number" min="1" value="1" class="w-full px-3 py-2 border rounded-lg" required></div><div><label class="block text-gray-700 font-semibold mb-1" for="booking-date" data-i18n="booking.date">Preferred Date</label><input id="booking-date" type="date" class="w-full px-3 py-2 border rounded-lg" required></div><div class="flex items-center gap-3 pt-2"><button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2 px-4 rounded-lg" data-i18n="booking.submit">Proceed to Pay</button><button type="button" id="booking-cancel" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg" data-i18n="actions.cancel">Cancel</button></div><p id="booking-error" class="text-red-500"></p></form><button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800">&times;</button></div></div>
-    <div id="detail-modal" class="modal fixed inset-0 bg-black bg-opacity-60 z-[70] flex items-center justify-center p-4 hidden opacity-0"><div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-4xl h-[90vh] flex flex-col transform scale-95"><div class="p-6 border-b flex justify-between items-center"><h2 id="modal-title" class="text-2xl font-bold theme-teal-text"></h2><button id="modal-close-btn" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button></div><div class="p-6 overflow-y-auto"><div class="grid grid-cols-1 lg:grid-cols-2 gap-8"><div><div class="relative mb-4"><img id="modal-main-image" src="" alt="Monastery main image" class="w-full h-96 object-cover rounded-lg shadow-md sharp-image"><button id="prev-image-btn" class="absolute top-1/2 left-3 transform -translate-y-1/2 bg-black/40 text-white p-2 rounded-full hover:bg-black/60 focus:outline-none transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button><button id="next-image-btn" class="absolute top-1/2 right-3 transform -translate-y-1/2 bg-black/40 text-white p-2 rounded-full hover:bg-black/60 focus:outline-none transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button></div><div id="modal-thumbnail-gallery" class="thumbnail-gallery flex space-x-2 overflow-x-auto p-2"></div></div><div class="flex flex-col"><h3 class="text-xl font-bold mb-2">Location: <span id="modal-location" class="font-normal text-gray-700"></span></h3><p id="modal-description" class="text-gray-600 leading-relaxed flex-grow"></p></div></div></div></div></div>
+    <div id="detail-modal" class="modal fixed inset-0 bg-black bg-opacity-60 z-[70] flex items-center justify-center p-4 hidden opacity-0"><div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-4xl h-[90vh] flex flex-col transform scale-95"><div class="p-6 border-b flex justify-between items-center"><h2 id="modal-title" class="text-2xl font-bold theme-teal-text"></h2><button id="detail-modal-close-btn" class="modal-close-btn text-gray-500 hover:text-gray-800 text-3xl">&times;</button></div><div class="p-6 overflow-y-auto"><div class="grid grid-cols-1 lg:grid-cols-2 gap-8"><div><div class="relative mb-4"><img id="modal-main-image" src="" alt="Monastery main image" class="w-full h-96 object-cover rounded-lg shadow-md sharp-image"><button id="prev-image-btn" class="absolute top-1/2 left-3 transform -translate-y-1/2 bg-black/40 text-white p-2 rounded-full hover:bg-black/60 focus:outline-none transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button><button id="next-image-btn" class="absolute top-1/2 right-3 transform -translate-y-1/2 bg-black/40 text-white p-2 rounded-full hover:bg-black/60 focus:outline-none transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button></div><div id="modal-thumbnail-gallery" class="thumbnail-gallery flex space-x-2 overflow-x-auto p-2"></div></div><div class="flex flex-col"><h3 class="text-xl font-bold mb-2">Location: <span id="modal-location" class="font-normal text-gray-700"></span></h3><p id="modal-description" class="text-gray-600 leading-relaxed flex-grow"></p></div></div></div></div></div>
 
     <!-- Toast Notification -->
     <div id="toast-notification" class="fixed bottom-5 right-5 bg-teal-700 text-white py-3 px-5 rounded-lg shadow-lg transform translate-x-[calc(100%+20px)] transition-transform duration-500 ease-in-out z-[80]"></div>
@@ -573,24 +643,24 @@
 
         // --- Monastery Data ---
         const monasteries = [
-            { id: 1, name: "Rumtek Monastery (Dharma Chakra Centre)", location: "East Sikkim", description: "The most famous monastery in Sikkim, Rumtek is the seat of the Karmapa Lama. Known for its golden stupa, vibrant murals, and peaceful surroundings, it’s a spiritual and architectural marvel offering a deep dive into Tibetan Buddhist culture.", imageUrl: "https://i.postimg.cc/1579Sz9p/Screenshot-2025-09-13-144137.png", galleryUrls: ["https://i.postimg.cc/1579Sz9p/Screenshot-2025-09-13-144137.png", "https://i.postimg.cc/65p9FZNW/Screenshot-2025-09-13-144158.png", "https://i.postimg.cc/zDjzdj62/Screenshot-2025-09-13-144220.jpg"], view360Url: "#",
-              details: { founded: "Originally in the 16th century by the 9th Karmapa; rebuilt in the 1960s by the 16th Karmapa.", altitude: "~1,500 m (4,900 ft)", sect: "Kagyu (Karma Kagyu)", bestTime: "October – June (Losar, Cham dances)", visitingHours: "6:00 AM – 6:00 PM", howToReach: "~24 km from Gangtok; taxis/buses, short uphill walk through pines." } },
+            { id: 1, name: "Rumtek Monastery (Dharma Chakra Centre)", location: "East Sikkim", description: "The most famous monastery in Sikkim, Rumtek is the seat of the Karmapa Lama. Known for its golden stupa, vibrant murals, and peaceful surroundings, it�s a spiritual and architectural marvel offering a deep dive into Tibetan Buddhist culture.", imageUrl: "https://i.postimg.cc/1579Sz9p/Screenshot-2025-09-13-144137.png", galleryUrls: ["https://i.postimg.cc/1579Sz9p/Screenshot-2025-09-13-144137.png", "https://i.postimg.cc/65p9FZNW/Screenshot-2025-09-13-144158.png", "https://i.postimg.cc/zDjzdj62/Screenshot-2025-09-13-144220.jpg"], view360Url: "#",
+              details: { founded: "Originally in the 16th century by the 9th Karmapa; rebuilt in the 1960s by the 16th Karmapa.", altitude: "~1,500 m (4,900 ft)", sect: "Kagyu (Karma Kagyu)", bestTime: "October � June (Losar, Cham dances)", visitingHours: "6:00 AM � 6:00 PM", howToReach: "~24 km from Gangtok; taxis/buses, short uphill walk through pines." } },
             { id: 2, name: "Lingdum Monastery (Ranka Monastery)", location: "East Sikkim", description: "A modern gem with traditional Tibetan architecture, Lingdum is set amidst scenic valleys. Its spacious courtyard often hosts young monks practicing rituals and prayers, making it a lively yet serene place to experience monastic life.", imageUrl: "https://i.postimg.cc/GpGrvJvQ/Screenshot-2025-09-13-203758.png", galleryUrls: ["https://i.postimg.cc/GpGrvJvQ/Screenshot-2025-09-13-203758.png", "https://i.postimg.cc/7ZCqZy6j/Screenshot-2025-09-13-203925.png", "https://i.postimg.cc/fR6D3gSy/Screenshot-2025-09-13-204005.png"], view360Url: "#",
-              details: { founded: "Inaugurated in 1998.", altitude: "~1,500 m (4,900 ft)", sect: "Zurmang Kagyu", bestTime: "Mar – Jun, Sep – Nov (clear views)", visitingHours: "6:00 AM – 5:00 PM", howToReach: "~20 km from Gangtok; taxis via scenic villages/forests." } },
-            { id: 3, name: "Pemayangtse Monastery", location: "West Sikkim", description: "One of Sikkim’s oldest monasteries, Pemayangtse is famous for its breathtaking view of Mt. Kanchenjunga and its exquisite wooden structure “Zangdok Palri,” depicting Guru Padmasambhava’s heavenly abode. A must-visit for culture and nature lovers.", imageUrl: "https://i.postimg.cc/7ZTyyMtk/Screenshot-2025-09-13-205158.jpg", galleryUrls: ["https://i.postimg.cc/7ZTyyMtk/Screenshot-2025-09-13-205158.jpg", "https://i.postimg.cc/MG72nZ83/Screenshot-2025-09-13-205209.jpg", "https://i.postimg.cc/wB8Yxyns/Screenshot-2025-09-13-205221.jpg", "https://i.postimg.cc/KzmXBXGG/Screenshot-2025-09-13-205231.jpg"], view360Url: "#",
-              details: { founded: "1705 by Lama Lhatsun Chempo.", altitude: "~2,085 m (6,841 ft)", sect: "Nyingma", bestTime: "Feb (Cham), Mar – May, Oct – Dec", visitingHours: "9:00 AM – 6:00 PM", howToReach: "Near Pelling (~2 km); ~110 km from Gangtok by road." } },
-            { id: 4, name: "Dubdi Monastery", location: "West Sikkim", description: "Known as the “Hermit’s Cell,” Dubdi is the oldest monastery in Sikkim, built in 1701. Nestled in forests near Yuksom, it radiates history and tranquility, making it perfect for those seeking a spiritual escape off the beaten path.", imageUrl: "https://i.postimg.cc/ZRsfRX0D/Screenshot-2025-09-13-205722.jpg", galleryUrls: ["https://i.postimg.cc/ZRsfRX0D/Screenshot-2025-09-13-205722.jpg", "https://i.postimg.cc/cHL9dd1n/Screenshot-2025-09-13-205744.jpg", "https://i.postimg.cc/5yHsFpC9/Screenshot-2025-09-13-205758.jpg", "https://i.postimg.cc/Vv3D9Mqq/Screenshot-2025-09-13-210237.jpg"], view360Url: "#",
-              details: { founded: "1701; first monastery of Sikkim.", altitude: "~2,100 m (6,890 ft)", sect: "Nyingma", bestTime: "Apr – Jun, Sep – Nov", visitingHours: "9:00 AM – 5:00 PM", howToReach: "Near Yuksom (~3 km trek uphill through forests)." } },
+              details: { founded: "Inaugurated in 1998.", altitude: "~1,500 m (4,900 ft)", sect: "Zurmang Kagyu", bestTime: "Mar � Jun, Sep � Nov (clear views)", visitingHours: "6:00 AM � 5:00 PM", howToReach: "~20 km from Gangtok; taxis via scenic villages/forests." } },
+            { id: 3, name: "Pemayangtse Monastery", location: "West Sikkim", description: "One of Sikkim�s oldest monasteries, Pemayangtse is famous for its breathtaking view of Mt. Kanchenjunga and its exquisite wooden structure �Zangdok Palri,� depicting Guru Padmasambhava�s heavenly abode. A must-visit for culture and nature lovers.", imageUrl: "https://i.postimg.cc/7ZTyyMtk/Screenshot-2025-09-13-205158.jpg", galleryUrls: ["https://i.postimg.cc/7ZTyyMtk/Screenshot-2025-09-13-205158.jpg", "https://i.postimg.cc/MG72nZ83/Screenshot-2025-09-13-205209.jpg", "https://i.postimg.cc/wB8Yxyns/Screenshot-2025-09-13-205221.jpg", "https://i.postimg.cc/KzmXBXGG/Screenshot-2025-09-13-205231.jpg"], view360Url: "#",
+              details: { founded: "1705 by Lama Lhatsun Chempo.", altitude: "~2,085 m (6,841 ft)", sect: "Nyingma", bestTime: "Feb (Cham), Mar � May, Oct � Dec", visitingHours: "9:00 AM � 6:00 PM", howToReach: "Near Pelling (~2 km); ~110 km from Gangtok by road." } },
+            { id: 4, name: "Dubdi Monastery", location: "West Sikkim", description: "Known as the �Hermit�s Cell,� Dubdi is the oldest monastery in Sikkim, built in 1701. Nestled in forests near Yuksom, it radiates history and tranquility, making it perfect for those seeking a spiritual escape off the beaten path.", imageUrl: "https://i.postimg.cc/ZRsfRX0D/Screenshot-2025-09-13-205722.jpg", galleryUrls: ["https://i.postimg.cc/ZRsfRX0D/Screenshot-2025-09-13-205722.jpg", "https://i.postimg.cc/cHL9dd1n/Screenshot-2025-09-13-205744.jpg", "https://i.postimg.cc/5yHsFpC9/Screenshot-2025-09-13-205758.jpg", "https://i.postimg.cc/Vv3D9Mqq/Screenshot-2025-09-13-210237.jpg"], view360Url: "#",
+              details: { founded: "1701; first monastery of Sikkim.", altitude: "~2,100 m (6,890 ft)", sect: "Nyingma", bestTime: "Apr � Jun, Sep � Nov", visitingHours: "9:00 AM � 5:00 PM", howToReach: "Near Yuksom (~3 km trek uphill through forests)." } },
             { id: 5, name: "Tashiding Monastery", location: "West Sikkim", description: "Regarded as the 'Heart of Sikkim,' Tashiding Monastery is one of the most sacred pilgrimage sites...", imageUrl: "https://i.postimg.cc/jd6nRNyk/Whats-App-Image-2025-09-15-at-12-43-48-40b44eb8.jpg", galleryUrls: ["https://i.postimg.cc/jd6nRNyk/Whats-App-Image-2025-09-15-at-12-43-48-40b44eb8.jpg", "https://i.postimg.cc/05wJHhjv/Whats-App-Image-2025-09-15-at-12-43-48-aba00138.jpg", "https://i.postimg.cc/YqBmc8LW/Whats-App-Image-2025-09-15-at-12-43-49-7a70d870.jpg"], view360Url: "#",
-              details: { founded: "1641 by Ngadak Sempa Chempo.", altitude: "~1,460 m (4,790 ft)", sect: "Nyingma", bestTime: "Feb/Mar (Bumchu), Oct – May", visitingHours: "7:00 AM – 6:00 PM", howToReach: "~40 km from Geyzing; taxis from Pelling/Yuksom." } },
+              details: { founded: "1641 by Ngadak Sempa Chempo.", altitude: "~1,460 m (4,790 ft)", sect: "Nyingma", bestTime: "Feb/Mar (Bumchu), Oct � May", visitingHours: "7:00 AM � 6:00 PM", howToReach: "~40 km from Geyzing; taxis from Pelling/Yuksom." } },
             { id: 6, name: "Lachen Monastery", location: "North Sikkim", description: "The charm of Lachen Monastery lies not just in its traditional architecture but also in its dramatic alpine setting...", imageUrl: "https://i.postimg.cc/fT5WHvcZ/Whats-App-Image-2025-09-15-at-12-49-40-73a94566.jpg", galleryUrls: ["https://i.postimg.cc/fT5WHvcZ/Whats-App-Image-2025-09-15-at-12-49-40-73a94566.jpg", "https://i.postimg.cc/QNQd7DVF/Whats-App-Image-2025-09-15-at-12-49-40-88eec83f.jpg", "https://i.postimg.cc/BQJQcz1M/Whats-App-Image-2025-09-15-at-12-52-55-4e06d271.jpg"], view360Url: "#",
-              details: { founded: "Early 19th century by Lama Karchen Dorje Drak.", altitude: "~2,750 m (9,022 ft)", sect: "Nyingma", bestTime: "Mar – Jun, Sep – Dec", visitingHours: "6:00 AM – 5:00 PM", howToReach: "In Lachen (~120 km from Gangtok); shared jeeps/taxis." } },
+              details: { founded: "Early 19th century by Lama Karchen Dorje Drak.", altitude: "~2,750 m (9,022 ft)", sect: "Nyingma", bestTime: "Mar � Jun, Sep � Dec", visitingHours: "6:00 AM � 5:00 PM", howToReach: "In Lachen (~120 km from Gangtok); shared jeeps/taxis." } },
             { id: 7, name: "Lachung Monastery", location: "North Sikkim", description: "Perched on a scenic ridge overlooking the Lachung River, Lachung Monastery is another beautiful example of traditional high-altitude monastic architecture...", imageUrl: "https://i.postimg.cc/hGQStWHP/Whats-App-Image-2025-09-15-at-13-03-22-13f9c772.jpg", galleryUrls: ["https://i.postimg.cc/hGQStWHP/Whats-App-Image-2025-09-15-at-13-03-22-13f9c772.jpg", "https://i.postimg.cc/mDxTcps3/Whats-App-Image-2025-09-15-at-13-03-22-482d7677.jpg"], view360Url: "#",
-              details: { founded: "1850; began as a hermitage, later expanded.", altitude: "~2,600 m (8,530 ft)", sect: "Nyingma", bestTime: "Mar – Jun (rhododendrons), Sep – Nov", visitingHours: "6:00 AM – 5:00 PM", howToReach: "In Lachung (~118 km from Gangtok); road access, long scenic drives." } },
+              details: { founded: "1850; began as a hermitage, later expanded.", altitude: "~2,600 m (8,530 ft)", sect: "Nyingma", bestTime: "Mar � Jun (rhododendrons), Sep � Nov", visitingHours: "6:00 AM � 5:00 PM", howToReach: "In Lachung (~118 km from Gangtok); road access, long scenic drives." } },
             { id: 8, name: "Ralong Monastery", location: "South Sikkim", description: "The largest monastery in Sikkim, Ralong Monastery is a magnificent example of Tibetan Buddhist architecture...", imageUrl: "https://i.postimg.cc/Z5kHMr47/Whats-App-Image-2025-09-15-at-13-13-27-0b4664b5.jpg", galleryUrls: ["https://i.postimg.cc/Z5kHMr47/Whats-App-Image-2025-09-15-at-13-13-27-0b4664b5.jpg", "https://i.postimg.cc/wTRF2W8R/Whats-App-Image-2025-09-15-at-13-13-27-0d6cc3f1.jpg", "https://i.postimg.cc/dQx4GbXK/Whats-App-Image-2025-09-15-at-13-13-42-90a586f5.jpg"], view360Url: "#",
-              details: { founded: "1768 by the 9th Karmapa, Wangchuk Dorje.", altitude: "~2,135 m (7,005 ft)", sect: "Kagyu (Karma Kagyu)", bestTime: "Jul (Pang Lhabsol), Sep (Mahakala), Oct – Dec", visitingHours: "8:00 AM – 5:00 PM", howToReach: "~6 km from Ravangla; taxis/jeeps from Namchi/Gangtok." } },
+              details: { founded: "1768 by the 9th Karmapa, Wangchuk Dorje.", altitude: "~2,135 m (7,005 ft)", sect: "Kagyu (Karma Kagyu)", bestTime: "Jul (Pang Lhabsol), Sep (Mahakala), Oct � Dec", visitingHours: "8:00 AM � 5:00 PM", howToReach: "~6 km from Ravangla; taxis/jeeps from Namchi/Gangtok." } },
             { id: 9, name: "Sample", location: "Your Location", description: "This is a sample description for a new monastery template...", imageUrl: "https://i.postimg.cc/3w8vTK8P/OIP.jpg", hoverImageUrl: "https://i.postimg.cc/3w8vTK8P/OIP.jpg", galleryUrls: ["https://i.postimg.cc/3w8vTK8P/OIP.jpg"], view360Url: "internal-sample-tour",
-              details: { founded: "—", altitude: "—", sect: "—", bestTime: "—", visitingHours: "—", howToReach: "—" } }
+              details: { founded: "�", altitude: "�", sect: "�", bestTime: "�", visitingHours: "�", howToReach: "�" } }
         ];
 
         // --- Firebase Configuration ---
@@ -632,7 +702,7 @@
         const discoverPage = document.getElementById('discover-page');
         const monasteryGrid = document.getElementById('monastery-grid');
         const detailModal = document.getElementById('detail-modal');
-        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalCloseBtn = document.getElementById('detail-modal-close-btn');
         const modalTitle = document.getElementById('modal-title');
         const modalLocation = document.getElementById('modal-location');
         const modalDescription = document.getElementById('modal-description');
@@ -689,7 +759,8 @@
         const bookingForm = document.getElementById('booking-form');
         const bookingCancel = document.getElementById('booking-cancel');
         const bookingError = document.getElementById('booking-error');
-
+        const profileInfoModal = document.getElementById('profile-info-modal');
+        const profileInfoForm = document.getElementById('profile-info-form');
         // --- State ---
         let slideshowImages = [];
         let currentSlideIndex = 0;
@@ -711,19 +782,19 @@
             },
             hi: {
                 captions: [
-                    'मठ की सैर में आपका स्वागत है। प्रवेश द्वार से शुरुआत करें।',
-                    'सजावटी बाहरी भाग और प्रार्थना चक्कियों को देखें।',
-                    'मुख्य सभागार में प्रवेश करें जहाँ भित्तिचित्र हैं।',
-                    'आँगन और शांत वातावरण का अन्वेषण करें।'
+                    '?? ?? ??? ??? ???? ?????? ??? ?????? ????? ?? ?????? ?????',
+                    '?????? ????? ??? ?? ????????? ???????? ?? ??????',
+                    '????? ?????? ??? ?????? ???? ???? ??????????? ????',
+                    '???? ?? ???? ??????? ?? ??????? ?????'
                 ],
                 audio: [ '', '', '', '' ]
             },
             ne: {
                 captions: [
-                    'गुम्बा यात्रामा स्वागत छ। प्रवेश द्वारबाट सुरु गर्नुहोस्।',
-                    'सजिएको बाहिरी भाग र प्रार्थना चक्रहरू हेर्नुहोस्।',
-                    'मुख्य हलमा प्रवेश गर्नुहोस् जहाँ चित्रहरू छन्।',
-                    'आँगन र शान्त वातावरणअन्वेषण गर्नुहोस्।'
+                    '?????? ???????? ?????? ?? ?????? ???????? ???? ??????????',
+                    '?????? ?????? ??? ? ????????? ??????? ???????????',
+                    '????? ???? ?????? ????????? ???? ???????? ????',
+                    '???? ? ????? ?????????????? ??????????'
                 ],
                 audio: [ '', '', '', '' ]
             }
@@ -753,12 +824,18 @@
             slideshowImages.forEach((url, index) => {
                 const slide = document.createElement('div');
                 slide.className = 'h-full w-full flex-shrink-0 bg-cover bg-center';
-                slide.dataset.src = url;
-                if (index === 0) {
-                    slide.style.backgroundImage = `url('${url}')`;
-                }
+                // Load all images immediately instead of lazy loading
+                slide.style.backgroundImage = `url('${url}')`;
                 heroSlidesContainer.appendChild(slide);
             });
+            
+            // Add duplicate of first slide at the end for smooth infinite loop
+            if (slideshowImages.length > 0) {
+                const firstSlideClone = document.createElement('div');
+                firstSlideClone.className = 'h-full w-full flex-shrink-0 bg-cover bg-center';
+                firstSlideClone.style.backgroundImage = `url('${slideshowImages[0]}')`;
+                heroSlidesContainer.appendChild(firstSlideClone);
+            }
 
             updateSlidePosition();
             startSlideshowInterval();
@@ -766,23 +843,48 @@
 
         const updateSlidePosition = () => {
             if (slideshowImages.length > 0) {
-                const slides = heroSlidesContainer.children;
-                const nextSlide = slides[currentSlideIndex];
-                if (nextSlide && !nextSlide.style.backgroundImage) {
-                    nextSlide.style.backgroundImage = `url('${nextSlide.dataset.src}')`;
-                }
-            heroSlidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+                heroSlidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
             }
         };
         
         const showNextSlide = () => {
-            currentSlideIndex = (currentSlideIndex + 1) % slideshowImages.length;
-            updateSlidePosition();
+            currentSlideIndex++;
+            heroSlidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            
+            // If we've reached the cloned first slide (at the end), reset to the real first slide
+            if (currentSlideIndex >= slideshowImages.length) {
+                setTimeout(() => {
+                    // Temporarily disable transition for instant reset
+                    heroSlidesContainer.classList.remove('transition-transform', 'duration-1000', 'ease-in-out');
+                    currentSlideIndex = 0;
+                    heroSlidesContainer.style.transform = `translateX(0%)`;
+                    
+                    // Re-enable transition after a brief moment
+                    setTimeout(() => {
+                        heroSlidesContainer.classList.add('transition-transform', 'duration-1000', 'ease-in-out');
+                    }, 50);
+                }, 1000); // Wait for the transition to complete
+            }
         };
 
         const showPrevSlide = () => {
-            currentSlideIndex = (currentSlideIndex - 1 + slideshowImages.length) % slideshowImages.length;
-            updateSlidePosition();
+            // If we're at the first slide, jump to the cloned slide at the end first
+            if (currentSlideIndex === 0) {
+                // Temporarily disable transition
+                heroSlidesContainer.classList.remove('transition-transform', 'duration-1000', 'ease-in-out');
+                currentSlideIndex = slideshowImages.length;
+                heroSlidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+                
+                // Re-enable transition and move to the actual last slide
+                setTimeout(() => {
+                    heroSlidesContainer.classList.add('transition-transform', 'duration-1000', 'ease-in-out');
+                    currentSlideIndex = slideshowImages.length - 1;
+                    heroSlidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+                }, 50);
+            } else {
+                currentSlideIndex--;
+                heroSlidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            }
         };
 
         const startSlideshowInterval = () => {
@@ -854,6 +956,7 @@
                 vtGridContainer.appendChild(grid);
             }
         };
+        
 
         const updateUIForUser = (user) => {
             if (user) { userActions.classList.add('hidden'); userGreeting.classList.remove('hidden'); greetingText.textContent = `Hi, ${user.email.split('@')[0]}`; } 
@@ -1165,9 +1268,9 @@
             btn.addEventListener('click', (e) => hideModal(e.target.closest('.modal')));
         });
         // Ensure cross button in detail modal is responsive too
-        const topCloseBtn = document.getElementById('modal-close-btn');
-        if (topCloseBtn) {
-            topCloseBtn.addEventListener('click', () => hideModal(detailModal));
+        const detailModalCloseBtn = document.getElementById('detail-modal-close-btn');
+        if (detailModalCloseBtn) {
+            detailModalCloseBtn.addEventListener('click', () => hideModal(detailModal));
         }
         [loginModal, signupModal, detailModal, sidebarOverlay].forEach(el => {
             el.addEventListener('click', (e) => {
@@ -1249,11 +1352,66 @@
         document.getElementById('narration-play').addEventListener('click', () => { try { narrationAudio.play(); } catch(_) {} });
         document.getElementById('narration-pause').addEventListener('click', () => { try { narrationAudio.pause(); } catch(_) {} });
 
+        // --- Authentication Event Listeners ---
         if (auth) {
             onAuthStateChanged(auth, user => updateUIForUser(user));
-            loginForm.addEventListener('submit', (e) => { e.preventDefault(); signInWithEmailAndPassword(auth, loginForm['login-email'].value, loginForm['login-password'].value).then(() => { hideModal(loginModal); loginForm.reset(); loginError.textContent = ''; }).catch(error => { loginError.textContent = error.message; }); });
-            signupForm.addEventListener('submit', (e) => { e.preventDefault(); createUserWithEmailAndPassword(auth, signupForm['signup-email'].value, signupForm['signup-password'].value).then(() => { hideModal(signupModal); signupForm.reset(); signupError.textContent = ''; }).catch(error => { signupError.textContent = error.message; }); });
-            logoutBtn.addEventListener('click', () => signOut(auth));
+            
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                loginError.textContent = '';
+                const email = loginForm['login-email'].value;
+                const password = loginForm['login-password'].value;
+                
+                signInWithEmailAndPassword(auth, email, password)
+                    .then(() => {
+                        hideModal(loginModal);
+                        loginForm.reset();
+                        showToast("Login successful!");
+                    })
+                    .catch(error => {
+                        console.error("Login Error:", error);
+                        loginError.textContent = "Failed to log in. Please check your email and password.";
+                    });
+            });
+            
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                signupError.textContent = '';
+                const email = signupForm['signup-email'].value;
+                const password = signupForm['signup-password'].value;
+                
+                if (password.length < 6) {
+                    signupError.textContent = "Password must be at least 6 characters long.";
+                    return;
+                }
+                
+                createUserWithEmailAndPassword(auth, email, password)
+                    .then(() => {
+                        hideModal(signupModal);
+                        signupForm.reset();
+                        showToast("Account created successfully!");
+                    })
+                    .catch(error => {
+                        console.error("Signup Error:", error);
+                        if (error.code === 'auth/email-already-in-use') {
+                            signupError.textContent = "This email is already registered. Please use a different email or try logging in.";
+                        } else if (error.code === 'auth/weak-password') {
+                            signupError.textContent = "Password is too weak. Please choose a stronger password.";
+                        } else if (error.code === 'auth/invalid-email') {
+                            signupError.textContent = "Please enter a valid email address.";
+                        } else {
+                            signupError.textContent = "Failed to create account. Please try again.";
+                        }
+                    });
+            });
+            
+            logoutBtn.addEventListener('click', () => {
+                signOut(auth).then(() => {
+                    showToast("Logged out successfully!");
+                }).catch(error => {
+                    console.error("Logout Error:", error);
+                });
+            });
         }
 
         document.getElementById('discover-link-sidebar').addEventListener('click', (e) => { e.preventDefault(); showDiscoverPage(); closeSidebar(); });
@@ -1276,7 +1434,7 @@
         }
 
         async function fetchAndRenderArchives() {
-            archivesGrid.innerHTML = '<div class="col-span-full text-center text-gray-500">Loading…</div>';
+            archivesGrid.innerHTML = '<div class="col-span-full text-center text-gray-500">Loading�</div>';
             const params = new URLSearchParams();
             if (archQ.value) params.set('q', archQ.value);
             if (archType.value) params.set('type', archType.value);
@@ -1293,22 +1451,30 @@
         }
 
         function renderArchives(items) {
-            if (!items.length) {
+            // Filter out items that don't have valid image URLs or use placeholder images
+            const validItems = items.filter(item => {
+                return item.fileUrl && 
+                       item.fileUrl.trim() !== '' && 
+                       !item.fileUrl.includes('placehold.co') &&
+                       !item.fileUrl.includes('placeholder');
+            });
+
+            if (!validItems.length) {
                 archivesGrid.innerHTML = '<div class="col-span-full text-center text-gray-500">No items found.</div>';
                 return;
             }
             archivesGrid.innerHTML = '';
-            items.forEach(item => {
+            validItems.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'bg-white rounded-lg shadow overflow-hidden cursor-pointer hover:shadow-md transition';
-                const thumb = item.fileUrl || 'https://placehold.co/600x400?text=Archive';
+                const thumb = item.fileUrl;
                 const desc = (item.description || '').slice(0, 100);
                 card.innerHTML = `
-                    <img src="${thumb}" class="w-full h-40 object-cover" alt="${item.title || ''}">
+                    <img src="${thumb}" class="w-full h-40 object-cover" alt="${item.title || ''}" onerror="this.parentElement.style.display='none'">
                     <div class="p-4">
                         <div class="text-sm text-teal-700 font-semibold">${item.type || ''}</div>
                         <h4 class="text-lg font-bold mb-1">${item.title || ''}</h4>
-                        <p class="text-gray-600 text-sm">${desc}${desc.length === 100 ? '…' : ''}</p>
+                        <p class="text-gray-600 text-sm">${desc}${desc.length === 100 ? '�' : ''}</p>
                     </div>
                 `;
                 card.addEventListener('click', () => openArchiveDetail(item));
@@ -1338,9 +1504,177 @@
 
         // --- i18n Setup ---
         const resources = {
-            en: { translation: { hero: { title: 'Find Your Sanctuary', subtitle: 'Discover serene monasteries and spiritual centers in Sikkim.' }, nav: { calendar: 'Cultural Calendar', virtualTours: 'Virtual Tours', enterVirtual: 'Enter 360° Virtual Tour!', map: 'Map View' }, actions: { search: 'Search', cancel: 'Cancel' }, tour: { loading: 'Loading 360° tour…', play: 'Play', pause: 'Pause', noAudio: 'No audio narration available.' }, auth: { login: 'Log In', email: 'Email Address', password: 'Password' }, booking: { title: 'Book Festival', name: 'Full Name', email: 'Email', participants: 'Number of Participants', date: 'Preferred Date', submit: 'Proceed to Pay', bookNow: 'Book Now' } } },
-            hi: { translation: { hero: { title: 'अपना आश्रय खोजें', subtitle: 'सिक्किम के शांत मठों और आध्यात्मिक केंद्रों की खोज करें।' }, nav: { calendar: 'सांस्कृतिक कैलेंडर', virtualTours: 'वर्चुअल टूर', enterVirtual: '360° वर्चुअल टूर में प्रवेश करें!', map: 'मैप व्यू' }, actions: { search: 'खोजें', cancel: 'रद्द करें' }, tour: { loading: '360° टूर लोड हो रहा है…', play: 'चलाएँ', pause: 'रोकें', noAudio: 'ऑडियो वर्णन उपलब्ध नहीं।' }, auth: { login: 'लॉग इन', email: 'ईमेल पता', password: 'पासवर्ड' }, booking: { title: 'त्योहार बुक करें', name: 'पूरा नाम', email: 'ईमेल', participants: 'प्रतिभागियों की संख्या', date: 'पसंदीदा तारीख', submit: 'भुगतान जारी रखें', bookNow: 'अभी बुक करें' } } },
-            ne: { translation: { hero: { title: 'आफ्नो आश्रय खोज्नुहोस्', subtitle: 'सिक्किमका शान्त गुम्बा र आध्यात्मिक केन्द्रहरू पत्ता लगाउनुहोस्।' }, nav: { calendar: 'सांस्कृतिक तालिका', virtualTours: 'भर्चुअल भ्रमण', enterVirtual: '360° भर्चुअल भ्रमणमा प्रवेश गर्नुहोस्!', map: 'नक्सा दृश्य' }, actions: { search: 'खोज्नुहोस्', cancel: 'रद्द गर्नुहोस्' }, tour: { loading: '360° भ्रमण लोड हुँदै…', play: 'चलाउनुहोस्', pause: 'रोक्नुहोस्', noAudio: 'अडियो वर्णन उपलब्ध छैन।' }, auth: { login: 'लगइन', email: 'इमेल ठेगाना', password: 'पासवर्ड' }, booking: { title: 'महोत्सव बुक गर्नुहोस्', name: 'पूरा नाम', email: 'इमेल', participants: 'प्रतिभागी संख्या', date: 'मनपर्ने मिति', submit: 'भुक्तानी गर्न अघि बढ्नुहोस्', bookNow: 'अहिले बुक गर्नुहोस्' } } }
+            en: { 
+                translation: { 
+                    hero: { 
+                        title: 'Find Your Sanctuary', 
+                        subtitle: 'Discover serene monasteries and spiritual centers in Sikkim.' 
+                    }, 
+                    nav: { 
+                        home: 'Home',
+                        discover: 'Discover',
+                        calendar: 'Cultural Calendar', 
+                        virtualTours: 'Virtual Tours', 
+                        enterVirtual: 'Enter 360� Virtual Tour!', 
+                        map: 'Map View',
+                        archives: 'Digital Archives'
+                    }, 
+                    discover: {
+                        title: 'Discover the Monasteries of Sikkim'
+                    },
+                    calendar: {
+                        title: 'Sikkim Cultural Calendar',
+                        subtitle: 'Explore important festivals and events across the year.'
+                    },
+                    history: {
+                        title: 'Living Treasures of the Himalayas'
+                    },
+                    map: {
+                        title: 'Map of Monasteries & Attractions'
+                    },
+                    archives: {
+                        title: 'Digital Archives'
+                    },
+                    actions: { 
+                        search: 'Search', 
+                        cancel: 'Cancel' 
+                    }, 
+                    tour: { 
+                        loading: 'Loading 360� tour�', 
+                        play: 'Play', 
+                        pause: 'Pause', 
+                        noAudio: 'No audio narration available.' 
+                    }, 
+                    auth: { 
+                        login: 'Log In', 
+                        email: 'Email Address', 
+                        password: 'Password' 
+                    }, 
+                    booking: { 
+                        title: 'Book Festival', 
+                        name: 'Full Name', 
+                        email: 'Email', 
+                        participants: 'Number of Participants', 
+                        date: 'Preferred Date', 
+                        submit: 'Proceed to Pay', 
+                        bookNow: 'Book Now' 
+                    } 
+                } 
+            },
+            hi: { 
+                translation: { 
+                    hero: { 
+                        title: '???? ????? ?????', 
+                        subtitle: '??????? ?? ???? ???? ?? ?????????? ???????? ?? ??? ?????' 
+                    }, 
+                    nav: { 
+                        home: '???',
+                        discover: '?????',
+                        calendar: '?????????? ???????', 
+                        virtualTours: '??????? ???', 
+                        enterVirtual: '360� ??????? ??? ??? ?????? ????!', 
+                        map: '??? ????',
+                        archives: '?????? ??????????'
+                    }, 
+                    discover: {
+                        title: '??????? ?? ???? ?? ??? ????'
+                    },
+                    calendar: {
+                        title: '??????? ?????????? ???????',
+                        subtitle: '??? ?? ?? ?????????? ????????? ?? ??????????? ?? ??????? ?????'
+                    },
+                    history: {
+                        title: '?????? ?? ????? ?????'
+                    },
+                    map: {
+                        title: '???? ?? ???????? ?? ?????'
+                    },
+                    archives: {
+                        title: '?????? ??????????'
+                    },
+                    actions: { 
+                        search: '?????', 
+                        cancel: '???? ????' 
+                    }, 
+                    tour: { 
+                        loading: '360� ??? ??? ?? ??? ??�', 
+                        play: '?????', 
+                        pause: '?????', 
+                        noAudio: '????? ????? ?????? ?????' 
+                    }, 
+                    auth: { 
+                        login: '??? ??', 
+                        email: '???? ???', 
+                        password: '???????' 
+                    }, 
+                    booking: { 
+                        title: '??????? ??? ????', 
+                        name: '???? ???', 
+                        email: '????', 
+                        participants: '???????????? ?? ??????', 
+                        date: '??????? ?????', 
+                        submit: '?????? ???? ????', 
+                        bookNow: '??? ??? ????' 
+                    } 
+                } 
+            },
+            ne: { 
+                translation: { 
+                    hero: { 
+                        title: '????? ????? ??????????', 
+                        subtitle: '????????? ????? ?????? ? ?????????? ?????????? ????? ???????????' 
+                    }, 
+                    nav: { 
+                        home: '??',
+                        discover: '??????????',
+                        calendar: '?????????? ??????', 
+                        virtualTours: '??????? ?????', 
+                        enterVirtual: '360� ??????? ??????? ?????? ?????????!', 
+                        map: '????? ?????',
+                        archives: '?????? ?????????'
+                    }, 
+                    discover: {
+                        title: '????????? ????????? ????? ??????????'
+                    },
+                    calendar: {
+                        title: '??????? ?????????? ??????',
+                        subtitle: '???????? ?????????? ??????? ? ???????????? ??????? ??????????'
+                    },
+                    history: {
+                        title: '???????? ????? ????????'
+                    },
+                    map: {
+                        title: '?????? ? ??????????? ?????'
+                    },
+                    archives: {
+                        title: '?????? ?????????'
+                    },
+                    actions: { 
+                        search: '??????????', 
+                        cancel: '???? ?????????' 
+                    }, 
+                    tour: { 
+                        loading: '360� ????? ??? ?????�', 
+                        play: '??????????', 
+                        pause: '??????????', 
+                        noAudio: '????? ????? ?????? ????' 
+                    }, 
+                    auth: { 
+                        login: '????', 
+                        email: '???? ??????', 
+                        password: '???????' 
+                    }, 
+                    booking: { 
+                        title: '??????? ??? ?????????', 
+                        name: '???? ???', 
+                        email: '????', 
+                        participants: '????????? ??????', 
+                        date: '??????? ????', 
+                        submit: '???????? ???? ??? ?????????', 
+                        bookNow: '????? ??? ?????????' 
+                    } 
+                } 
+            }
         };
 
         i18next.use(i18nextBrowserLanguageDetector).init({ resources, fallbackLng: 'en', detection: { order: ['querystring','localStorage','navigator'], caches: ['localStorage'] } }, () => {
@@ -1519,8 +1853,9 @@
                 searchSuggestions.classList.add('hidden');
             }
         });
+
     </script>
+
 </body>
 </html>
-
-
+

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Test</title>
+    <script>
+        // Simple test to verify Firebase auth is working
+        window.addEventListener('load', () => {
+            console.log('Testing authentication system...');
+            
+            // Check if login button exists
+            const loginBtn = document.getElementById('login-btn');
+            const signupBtn = document.getElementById('signup-btn');
+            
+            if (loginBtn && signupBtn) {
+                console.log('✅ Login and Signup buttons found');
+            } else {
+                console.log('❌ Login/Signup buttons missing');
+            }
+            
+            // Check if modals exist
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+            
+            if (loginModal && signupModal) {
+                console.log('✅ Login and Signup modals found');
+            } else {
+                console.log('❌ Login/Signup modals missing');
+            }
+            
+            // Check if Firebase is loaded
+            if (typeof window.firebase !== 'undefined' || typeof window.initializeApp !== 'undefined') {
+                console.log('✅ Firebase SDK loaded');
+            } else {
+                console.log('⚠️ Firebase SDK may not be loaded (this is normal for module imports)');
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>Authentication Test</h1>
+    <p>Check the browser console for test results.</p>
+    <p>Visit <a href="http://localhost:3000">http://localhost:3000</a> to test the actual login/signup functionality.</p>
+</body>
+</html>

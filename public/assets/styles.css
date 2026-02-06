@@ -1,0 +1,500 @@
+/* Optimized CSS for Monastery360 */
+
+/* Base Styles */
+body {
+    font-family: 'Lora', serif;
+    background-color: #f8f7f4;
+    color: #3d4f4b;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Theme Colors */
+.theme-teal { background-color: #145c57; }
+.theme-teal-text { color: #145c57; }
+.theme-teal-border { border-color: #145c57; }
+.theme-teal-hover:hover { background-color: #0e423d; }
+
+/* Background Images */
+.history-bg {
+    background-image: url('https://i.postimg.cc/fyXTmxDh/Gemini-Generated-Image-piifz9piifz9piif.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Floating Action Buttons */
+.fab-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.fab-btn {
+    background-color: #145c57;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.fab-btn:hover {
+    background-color: #0e423d;
+    transform: scale(1.1);
+}
+
+/* Chatbot Styles */
+.chatbot-window {
+    position: fixed;
+    bottom: 6.5rem;
+    right: 2rem;
+    width: 350px;
+    height: 450px;
+    background-color: #f1f1f1;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.5) translateY(100px);
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.chatbot-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.chatbot-header {
+    background-color: #145c57;
+    color: white;
+    padding: 1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-image: url('https://www.transparenttextures.com/patterns/notebook.png');
+}
+
+.chat-message {
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    max-width: 80%;
+    line-height: 1.4;
+}
+
+.bot-message {
+    background-color: #ffffff;
+    color: #333;
+    align-self: flex-start;
+    border-top-left-radius: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bot-message img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.user-message {
+    background-color: #dcf8c6;
+    color: #333;
+    align-self: flex-end;
+    border-top-right-radius: 0;
+}
+
+.chat-input-form {
+    display: flex;
+    padding: 0.5rem;
+    border-top: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.chat-input-form input {
+    flex-grow: 1;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+}
+
+.chat-input-form input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #145c5744;
+}
+
+.chat-input-form button {
+    background-color: transparent;
+    border: none;
+    padding: 0 0.5rem;
+    cursor: pointer;
+    color: #145c57;
+}
+
+/* Modal and Transitions */
+.modal, #virtual-tours-page, #pannellum-viewer-page {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal-content {
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Image Optimization */
+.sharp-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Scrollbar Styles */
+.thumbnail-gallery {
+    scrollbar-width: thin;
+    scrollbar-color: #145c57 #e2e8f0;
+}
+
+.thumbnail-gallery::-webkit-scrollbar {
+    height: 8px;
+}
+
+.thumbnail-gallery::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.thumbnail-gallery::-webkit-scrollbar-thumb {
+    background-color: #145c57;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+}
+
+.active-thumbnail {
+    border: 3px solid #145c57;
+    box-shadow: 0 0 8px rgba(20, 92, 87, 0.5);
+}
+
+/* Toast Notification */
+#toast-notification.show {
+    transform: translateX(0);
+}
+
+/* Pannellum 360 Viewer */
+#panorama { 
+    width: 100vw; 
+    height: 100vh; 
+}
+
+#imgCounter { 
+    position: fixed; 
+    top: 15px; 
+    right: 20px; 
+    font-family: Arial, sans-serif; 
+    background: rgba(0,0,0,0.5); 
+    color: #fff; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    font-size: 18px; 
+    z-index: 1000; 
+    user-select: none; 
+    pointer-events: none; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.7); 
+}
+
+/* Arrow Hotspot Styles */
+.arrow-hotspot-custom {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    animation: pulse-arrow 2s infinite;
+}
+
+.arrow-hotspot-custom:hover {
+    background: rgba(0,0,0,0.7);
+    transform: scale(1.1);
+    animation-play-state: paused;
+}
+
+.arrow-hotspot-custom svg {
+    width: 60%;
+    height: 60%;
+    color: white;
+}
+
+@keyframes pulse-arrow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* Calendar Embed Styles */
+.calendar-embed { font-family: 'Roboto', sans-serif; }
+.calendar-embed :root { 
+    --primary-color:#2C3E50; 
+    --secondary-color:#E74C3C; 
+    --accent-color:#F1C40F; 
+    --festival-bg:#A2D9CE; 
+    --background-color:#ECF0F1; 
+    --text-color:#34495E; 
+    --light-grey:#f0f0f0; 
+    --border-radius:12px; 
+}
+
+.calendar-embed .scroll-container { 
+    overflow-x:auto; 
+    padding-bottom:15px; 
+    width:100%; 
+}
+
+.calendar-embed .calendar-widget-container { 
+    width:100%; 
+    max-width:1100px; 
+    min-width:800px; 
+    background:#fff; 
+    border-radius:var(--border-radius); 
+    box-shadow:0 8px 30px rgba(0,0,0,0.12); 
+    margin:0 auto; 
+}
+
+.calendar-embed .calendar-header { 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    padding:20px 30px; 
+    background:linear-gradient(135deg,#34495E,#2C3E50); 
+    color:#fff; 
+    border-top-left-radius:var(--border-radius); 
+    border-top-right-radius:var(--border-radius); 
+}
+
+.calendar-embed .calendar-header h2 { 
+    margin:0; 
+    font-size:2rem; 
+    font-weight:700; 
+    text-shadow:1px 1px 3px rgba(0,0,0,0.2); 
+}
+
+.calendar-embed .nav-btn { 
+    background:rgba(255,255,255,0.1); 
+    border:1px solid rgba(255,255,255,0.3); 
+    color:#fff; 
+    border-radius:50%; 
+    width:40px; 
+    height:40px; 
+    font-size:1.5rem; 
+    cursor:pointer; 
+    transition:background-color 0.3s, transform 0.2s; 
+}
+
+.calendar-embed .nav-btn:hover { 
+    background-color:var(--secondary-color); 
+    transform:scale(1.1); 
+}
+
+.calendar-embed .calendar-grid { 
+    display:grid; 
+    grid-template-columns:repeat(7,1fr); 
+    gap:1px; 
+    background-color:#e0e0e0; 
+    padding:20px; 
+}
+
+.calendar-embed .calendar-cell { 
+    padding:10px; 
+    text-align:center; 
+    background-color:#fff; 
+    font-size:0.9rem; 
+    min-height:90px; 
+    display:flex; 
+    flex-direction:column; 
+    justify-content:flex-start; 
+    align-items:center; 
+    position:relative; 
+}
+
+.calendar-embed .day-name { 
+    font-weight:700; 
+    font-size:1rem; 
+    color:var(--primary-color); 
+    padding-bottom:10px; 
+    height:auto; 
+    min-height:0; 
+    justify-content:center; 
+}
+
+.calendar-embed .day-number { 
+    font-size:1rem; 
+    padding-top:10px; 
+}
+
+.calendar-embed .other-month { 
+    color:#ccc; 
+}
+
+.calendar-embed .festival-day { 
+    background-color:var(--festival-bg); 
+    cursor:pointer; 
+    transition:background-color 0.3s; 
+}
+
+.calendar-embed .festival-day:hover { 
+    background-color:var(--accent-color); 
+}
+
+.calendar-embed .festival-marker { 
+    font-size:1.2rem; 
+    position:absolute; 
+    top:8px; 
+    right:8px; 
+}
+
+.calendar-embed .today .day-number { 
+    background-color:var(--secondary-color); 
+    color:#fff; 
+    border-radius:50%; 
+    width:32px; 
+    height:32px; 
+    line-height:32px; 
+    display:inline-block; 
+    padding:0; 
+}
+
+.calendar-embed .upcoming-events-container { 
+    padding:20px 30px; 
+    background-color:#f9f9f9; 
+}
+
+.calendar-embed .upcoming-events-container h3 { 
+    margin-top:0; 
+    border-bottom:3px solid var(--primary-color); 
+    padding-bottom:10px; 
+    color:var(--primary-color); 
+    font-size:1.4rem; 
+}
+
+.calendar-embed .upcoming-events-list { 
+    list-style:none; 
+    padding:0; 
+    margin:0; 
+}
+
+.calendar-embed .upcoming-events-list li { 
+    padding:15px; 
+    border-radius:6px; 
+    margin-bottom:10px; 
+    cursor:pointer; 
+    transition:background-color 0.3s, transform 0.2s; 
+    background-color:#fff; 
+    border-left:5px solid var(--accent-color); 
+    font-weight:500; 
+    box-shadow:0 2px 5px rgba(0,0,0,0.05); 
+}
+
+.calendar-embed .upcoming-events-list li:hover { 
+    background-color:#fff9e6; 
+    transform:translateX(5px); 
+}
+
+.calendar-embed #no-events-msg { 
+    color:#888; 
+    text-align:center; 
+    padding:20px; 
+}
+
+.calendar-embed .modal-overlay { 
+    position:fixed; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    height:100%; 
+    background:rgba(0,0,0,0.6); 
+    display:none; 
+    justify-content:center; 
+    align-items:center; 
+    z-index:1000; 
+}
+
+.calendar-embed .modal-content { 
+    background:#fff; 
+    padding:0; 
+    border-radius:var(--border-radius); 
+    width:90%; 
+    max-width:700px; 
+    position:relative; 
+    box-shadow:0 5px 20px rgba(0,0,0,0.2); 
+    max-height:90vh; 
+    overflow:hidden; 
+    display:flex; 
+    flex-direction:column; 
+}
+
+.calendar-embed .modal-content h2 { 
+    margin:0; 
+    padding:20px 30px; 
+    background-color:var(--primary-color); 
+    color:white; 
+}
+
+.calendar-embed .modal-body { 
+    padding:20px 30px; 
+    overflow-y:auto; 
+}
+
+.calendar-embed .modal-content h4 { 
+    color:var(--secondary-color); 
+    margin-top:1em; 
+    margin-bottom:5px; 
+}
+
+.calendar-embed .modal-close { 
+    position:absolute; 
+    top:15px; 
+    right:25px; 
+    font-size:2.2rem; 
+    cursor:pointer; 
+    color:rgba(255,255,255,0.7); 
+    transition:color 0.3s; 
+    font-weight:300; 
+}
+
+.calendar-embed .modal-close:hover { 
+    color:#fff; 
+}
+
+@media (max-width: 900px) { 
+    .calendar-embed .calendar-widget-container { 
+        min-width:0; 
+    } 
+}
